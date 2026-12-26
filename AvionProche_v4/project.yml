@@ -1,0 +1,35 @@
+name: AvionProche
+options:
+  bundleIdPrefix: fr.perso
+  deploymentTarget: { iOS: "17.0" }
+settings:
+  SWIFT_VERSION: "5.0"
+targets:
+  AvionProche:
+    type: application
+    platform: iOS
+    sources: [App, Shared]
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Avion Proche
+        UILaunchScreen: {}
+        UIBackgroundModes: [location]
+        NSLocationWhenInUseUsageDescription: Trouver l'avion le plus proche.
+        NSWidgetWantsLocation: true
+    dependencies:
+      - target: AvionWidget
+  AvionWidget:
+    type: app-extension
+    platform: iOS
+    sources: [Widget, Shared]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: fr.perso.AvionProche.widget
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: Avion Proche
+        NSWidgetWantsLocation: true
+        NSLocationWhenInUseUsageDescription: Trouver l'avion le plus proche.
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
