@@ -3,9 +3,6 @@ on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: macos-latest
-    defaults:
-      run:
-        working-directory: AvionProche
     steps:
       - uses: actions/checkout@v4
       - run: brew install xcodegen && xcodegen
@@ -14,4 +11,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: AvionProche-ipa
-          path: AvionProche/AvionProche.ipa
+          path: AvionProche.ipa
